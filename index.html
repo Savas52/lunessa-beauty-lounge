@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunessa Beauty Lounge | Randevu &amp; Üyelik Sistemi</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --surface: #ffffff;
+      --surface-soft: #fff3ed;
+      --ink: #24181b;
+      --muted: #6e5c62;
+      --blush: #c2596d;
+      --blush-dark: #9e3f52;
+      --blush-soft: #fde8ec;
+      --bronze: #b8824a;
+      --bronze-soft: #faefe1;
+      --border: #f0ddd8;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --shadow: 0 18px 40px rgba(194, 89, 109, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(194, 89, 109, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 35%, rgba(184, 130, 74, 0.14), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 82px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Strip */
+    .top-strip {
+      background: linear-gradient(90deg, #2b171d, #833245 55%, #8f5c2b);
+      color: #fff;
+      font-size: 0.83rem;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blush), var(--bronze));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(194, 89, 109, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blush-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .btn-blush {
+      background: linear-gradient(135deg, var(--blush), var(--blush-dark));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(194, 89, 109, 0.22);
+    }
+
+    .btn-blush:hover {
+      background: linear-gradient(135deg, var(--blush-dark), #7e2e3e);
+    }
+
+    .btn-bronze {
+      background: linear-gradient(135deg, #c99257, var(--bronze));
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: linear-gradient(135deg, #15803d, #166534);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blush);
+      color: var(--blush-dark);
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 34px 0 24px;
+    }
+
+    .hero-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-blush {
+      background: var(--blush-soft);
+      color: var(--blush-dark);
+    }
+
+    .pill-bronze {
+      background: var(--bronze-soft);
+      color: #8c5928;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.8vw, 2.95rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--blush), var(--bronze));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .lounge-card {
+      background: linear-gradient(155deg, #2b171d 0%, #762c3d 58%, #915d2c 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lounge-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .lounge-card h2 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .lounge-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+
+    .lounge-list li {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Booking & Account Layout */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #e6cbc6;
+      background: #fffdfd;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blush);
+      box-shadow: 0 0 0 3px rgba(194, 89, 109, 0.12);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .slot-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid #e8cfc9;
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--blush);
+      background: var(--blush-soft);
+    }
+
+    .slot-btn.active {
+      background: var(--blush);
+      color: #fff;
+      border-color: var(--blush);
+    }
+
+    .slot-btn:disabled {
+      background: #f4f4f5;
+      color: #a1a1aa;
+      border-color: #e4e4e7;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--blush-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert-err {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .user-badge {
+      background: var(--blush-soft);
+      border: 1px solid #f7c7d0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .appt-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .appt-item {
+      border: 1px solid var(--border);
+      background: #fffdfd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .appt-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .st-pending {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .st-approved {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .st-cancelled {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Staff Panel */
+    .staff-panel {
+      border: 2px solid #e8c0c8;
+    }
+
+    .staff-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--blush-dark);
+    }
+
+    .mini-stat span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 720px;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    /* Services & Contact */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin: 8px 0 5px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 270px;
+      border: 0;
+      border-radius: 16px;
+    }
+
+    footer {
+      background: #24181b;
+      color: #f4e8eb;
+      padding: 22px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.22fr 0.78fr;
+        padding: 34px;
+      }
+      .booking-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contact-card {
+        grid-template-columns: 1fr 1.1fr;
+        padding: 28px;
+      }
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    Cumhuriyet, Vatan Cd. No:11 D:1A, Kapaklı • Her Gün 10:00 – 21:00 Açık
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">LB</span>
+        <span>
+          Lunessa Beauty Lounge
+          <small>Güzellik Salonu • Kapaklı</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#randevu">Randevu Al</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#personel-panel">Personel Girişi</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#randevu" class="btn btn-blush btn-sm">Randevu Al</a>
+        <a href="#personel-panel" class="btn btn-outline btn-sm">Personel</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-blush">Kapaklı / Tekirdağ</span>
+              <span class="pill pill-bronze">5.0 ★ (12 Yorum) • 10:00–21:00</span>
+            </div>
+            <h1>Şık, Ferah ve Özenli <span>Güzellik Deneyimi.</span></h1>
+            <p>
+              Lunessa Beauty Lounge'da cilt bakımı, lazer ve bölgesel/zayıflama uygulamaları için
+              dilediğin günü ve saati hemen seç; üyeliğinle randevularını ve onay durumunu takip et.
+            </p>
+            <div class="hero-actions">
+              <a href="#randevu" class="btn btn-blush">Hemen Gün &amp; Saat Seç</a>
+              <a href="#" class="btn btn-wa" data-wa="Merhaba Lunessa Beauty Lounge, randevu ve hizmet bilgisi almak istiyorum.">
+                WhatsApp'tan Yaz
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <strong>Her Gün Açık</strong>
+                <span>10:00 – 21:00 arası</span>
+              </div>
+              <div class="stat">
+                <strong>Üye Hesabı</strong>
+                <span>Kayıt ol &amp; randevunu gör</span>
+              </div>
+              <div class="stat">
+                <strong>Onay Bildirimi</strong>
+                <span>Anında durum &amp; mesaj</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lounge-card">
+            <span class="lounge-tag">VATAN CADDESİ • KAPAKLI</span>
+            <h2>Konforlu atmosfer, güler yüzlü ekip ve düzenli seans planı.</h2>
+            <ul class="lounge-list">
+              <li>✨ Cilt Bakımı &amp; Canlandırıcı Seanslar</li>
+              <li>🌸 Lazer Epilasyon Uygulamaları</li>
+              <li>🌿 Zayıflama &amp; Bölgesel Bakım Programları</li>
+            </ul>
+            <a href="#randevu" class="btn btn-bronze">Randevu Formuna Git</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment + User Account -->
+    <section id="randevu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Online Randevu &amp; Üye Girişi</h2>
+          <p>Dilediğin tarihi ve uygun saati seçerek randevunu oluştur; hesabınla randevu onay durumunu anında gör.</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Booking Form -->
+          <div class="panel">
+            <div class="panel-title">Gün ve Saat Seçerek Randevu Oluştur</div>
+            <div class="panel-sub">Haftanın her günü 10:00 – 21:00 saatleri arasından uygun zamanı seçebilirsiniz.</div>
+
+            <div id="bookingAlert" class="alert"></div>
+
+            <form id="bookingForm">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="apptName">Ad Soyad *</label>
+                  <input type="text" id="apptName" placeholder="Örn: Zeynep Kaya" required />
+                </div>
+                <div class="form-group">
+                  <label for="apptPhone">Telefon Numarası *</label>
+                  <input type="tel" id="apptPhone" placeholder="05XX XXX XX XX" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="apptService">Hizmet Seçimi *</label>
+                  <select id="apptService" required>
+                    <option value="">Hizmet seçiniz...</option>
+                    <option value="Cilt Bakımı">Cilt Bakımı</option>
+                    <option value="Lazer Uygulaması">Lazer Uygulaması</option>
+                    <option value="Zayıflama &amp; Bölgesel Bakım">Zayıflama &amp; Bölgesel Bakım</option>
+                    <option value="Özel Bakım Seansı">Özel Bakım Seansı</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="apptDate">Randevu Günü *</label>
+                  <input type="date" id="apptDate" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Uygun Saat Seçimi *</label>
+                <div id="timeSlots" class="slots-grid"></div>
+                <input type="hidden" id="apptTime" required />
+              </div>
+
+              <div class="form-group">
+                <label for="apptNote">Not (İsteğe bağlı)</label>
+                <input type="text" id="apptNote" placeholder="Örn: Seans bilgisi sormak istiyorum, akşam saati uygun..." />
+              </div>
+
+              <div class="hero-actions" style="margin-bottom: 0;">
+                <button type="submit" class="btn btn-blush">Randevuyu Kaydet</button>
+                <button type="button" id="sendWaSummaryBtn" class="btn btn-wa">
+                  Seçimi WhatsApp'tan da Gönder
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- User Login / Register / My Appointments -->
+          <div class="panel">
+            <div class="panel-title">Kullanıcı Hesabı &amp; Randevularım</div>
+            <div class="panel-sub">Giriş yap veya yeni hesap açarak randevularını ve onay durumunu takip et.</div>
+
+            <div id="authAlert" class="alert"></div>
+
+            <div id="loggedOutBox">
+              <div class="tabs">
+                <button type="button" id="tabLogin" class="tab-btn active">Giriş Yap</button>
+                <button type="button" id="tabRegister" class="tab-btn">Hesap Aç / Kaydol</button>
+              </div>
+
+              <form id="loginForm">
+                <div class="form-group">
+                  <label for="loginPhone">Telefon Numarası</label>
+                  <input type="tel" id="loginPhone" placeholder="05XX XXX XX XX" required />
+                </div>
+                <div class="form-group">
+                  <label for="loginPass">Şifre</label>
+                  <input type="password" id="loginPass" placeholder="Şifreniz" required />
+                </div>
+                <button type="submit" class="btn btn-blush" style="width: 100%;">Giriş Yap</button>
+              </form>
+
+              <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                  <label for="regName">Ad Soyad</label>
+                  <input type="text" id="regName" placeholder="Adınız Soyadınız" required />
+                </div>
+                <div class="form-group">
+                  <label for="regPhone">Telefon Numarası</label>
+                  <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" required />
+                </div>
+                <div class="form-group">
+                  <label for="regPass">Şifre Belirle</label>
+                  <input type="password" id="regPass" placeholder="En az 4 karakter" minlength="4" required />
+                </div>
+                <button type="submit" class="btn btn-bronze" style="width: 100%;">Hesap Oluştur ve Kaydol</button>
+              </form>
+            </div>
+
+            <div id="loggedInBox" style="display: none;">
+              <div class="user-badge">
+                <div>
+                  <strong id="activeUserName">Üye Adı</strong>
+                  <div class="appt-meta" id="activeUserPhone">05XX...</div>
+                </div>
+                <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Çıkış Yap</button>
+              </div>
+
+              <strong style="font-size: 0.9rem;">Kayıtlı Randevularım</strong>
+              <div id="userAppointmentsList" class="appt-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff Panel -->
+    <section id="personel-panel">
+      <div class="container">
+        <div class="section-head">
+          <h2>Yetkili Personel Girişi &amp; Randevu Onayı</h2>
+          <p>Personel randevuyu onayladığında durum "Onaylandı" olur ve müşteriye WhatsApp üzerinden tek tıkla "Randevunuz onaylandı" bildirimi gönderilir.</p>
+        </div>
+
+        <div class="panel staff-panel">
+          <div id="staffLoginBox">
+            <div class="panel-title">Personel Paneli Girişi</div>
+            <div class="panel-sub">Yetkili personel erişimi için personel kodunu girin (Demo şifre: <code>1234</code>).</div>
+            <div id="staffAlert" class="alert"></div>
+            <form id="staffLoginForm" class="two-col" style="max-width: 480px; align-items: end;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="staffPin">Personel Şifresi</label>
+                <input type="password" id="staffPin" placeholder="Şifre giriniz" required />
+              </div>
+              <button type="submit" class="btn btn-blush">Panele Gir</button>
+            </form>
+          </div>
+
+          <div id="staffDashboardBox" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+              <div>
+                <div class="panel-title">Salon Randevu Listesi (Yetkili Görünüm)</div>
+                <div class="panel-sub" style="margin-bottom: 0;">Müşteri randevularını gün/saat bazında incele, onayla ve tek tıkla onay bildirimi gönder.</div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <input type="date" id="staffDateFilter" style="width: auto;" title="Güne göre filtrele" />
+                <button type="button" id="clearDateFilterBtn" class="btn btn-outline btn-sm">Tüm Günler</button>
+                <button type="button" id="staffLogoutBtn" class="btn btn-danger btn-sm">Çıkış</button>
+              </div>
+            </div>
+
+            <div id="staffNotifyBanner" class="alert"></div>
+
+            <div class="staff-stats">
+              <div class="mini-stat">
+                <strong id="statTotal">0</strong>
+                <span>Toplam Randevu</span>
+              </div>
+              <div class="mini-stat">
+                <strong id="statPending">0</strong>
+                <span>Onay Bekleyen</span>
+              </div>
+              <div class="mini-stat">
+                <strong id="statApproved">0</strong>
+                <span>Onaylanan</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Gün</th>
+                    <th>Saat</th>
+                    <th>Müşteri</th>
+                    <th>Telefon</th>
+                    <th>Hizmet</th>
+                    <th>Durum</th>
+                    <th>İşlem &amp; Bildirim</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Başlıca Hizmetlerimiz</h2>
+          <p>Hızlı seçim yaparak doğrudan randevu formunda ilgili hizmeti işaretleyebilirsin.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="pill pill-blush">Cilt Bakımı</span>
+              <h3>Cilt Bakımı</h3>
+              <p>Cildi arındıran, nemlendiren ve tazelik kazandıran özenli cilt bakım uygulamaları.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Cilt Bakımı')">
+              Bu Hizmet İçin Randevu Seç
+            </button>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill pill-bronze">Lazer</span>
+              <h3>Lazer Uygulaması</h3>
+              <p>Düzenli seans takibiyle konforlu ve etkili lazer bakım ve epilasyon seansları.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Lazer Uygulaması')">
+              Bu Hizmet İçin Randevu Seç
+            </button>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill pill-blush">Bölgesel Bakım</span>
+              <h3>Zayıflama &amp; Bölgesel Bakım</h3>
+              <p>Kişiye özel planlanan bölgesel bakım ve zayıflama destek uygulamaları.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Zayıflama & Bölgesel Bakım')">
+              Bu Hizmet İçin Randevu Seç
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <h2>Adres ve Çalışma Saatleri</h2>
+          <p>Kapaklı'daki salonumuza kolayca ulaşın veya doğrudan iletişim kurun.</p>
+        </div>
+        <div class="contact-card">
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Lunessa Beauty Lounge Güzellik Salonu</h3>
+            <p style="margin-bottom: 8px;"><strong>Adres:</strong> Cumhuriyet, Vatan Cd. No:11 D:1A, 59510 Kapaklı/Tekirdağ</p>
+            <p style="margin-bottom: 8px;"><strong>Çalışma Saatleri:</strong> Her gün 10:00 – 21:00</p>
+            <p style="margin-bottom: 18px;"><strong>Telefon / WhatsApp:</strong> 0545 989 59 28</p>
+            <a href="#" class="btn btn-wa" data-wa="Merhaba Lunessa Beauty Lounge, adres ve randevu bilgisi almak istiyorum.">
+              WhatsApp Mesajı Gönder
+            </a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Lunessa Beauty Lounge Kapaklı Harita"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=27.955%2C41.320%2C27.988%2C41.342&layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>Lunessa Beauty Lounge • Kapaklı / Tekirdağ</strong>
+      <span>© 2026 Lunessa Beauty Lounge. Randevu ve tanıtım sayfası.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="#randevu" class="btn btn-blush">Randevu Al</a>
+    <a href="#" class="btn btn-wa" data-wa="Merhaba Lunessa Beauty Lounge, randevu bilgisi almak istiyorum.">WhatsApp</a>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "905459895928";
+    const STAFF_PIN = "1234";
+
+    const STORAGE_KEYS = {
+      users: "lunessa_users_v1",
+      appts: "lunessa_appts_v1",
+      currentUser: "lunessa_current_user_v1",
+      staffAuth: "lunessa_staff_auth_v1"
+    };
+
+    const DEFAULT_SLOTS = [
+      "10:00", "10:30", "11:00", "11:30",
+      "12:30", "13:30", "14:30", "15:30",
+      "16:30", "17:30", "18:30", "19:30", "20:00"
+    ];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function normalizePhone(p) {
+      return (p || "").replace(/\D/g, "");
+    }
+
+    function toWhatsAppIntlPhone(rawPhone) {
+      const digits = normalizePhone(rawPhone);
+      if (!digits) return "";
+      if (digits.startsWith("90") && digits.length >= 12) return digits;
+      if (digits.startsWith("0") && digits.length === 11) return "90" + digits.slice(1);
+      if (digits.length === 10) return "90" + digits;
+      return digits;
+    }
+
+    function buildNotificationUrl(appt, type) {
+      const intlPhone = toWhatsAppIntlPhone(appt.phone);
+      if (!intlPhone) return null;
+
+      const text =
+        type === "approved"
+          ? `Merhaba ${appt.name}, Lunessa Beauty Lounge randevunuz ONAYLANDI.\n• Hizmet: ${appt.service}\n• Tarih: ${appt.date}\n• Saat: ${appt.time}\nAdres: Cumhuriyet, Vatan Cd. No:11 D:1A, Kapaklı.`
+          : `Merhaba ${appt.name}, Lunessa Beauty Lounge'daki ${appt.date} tarihli ${appt.time} saatli (${appt.service}) randevunuz iptal edilmiştir. Yeni gün ve saat için bizimle iletişime geçebilirsiniz.`;
+
+      return `https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function showAlert(elId, msg, type = "ok") {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = `alert show ${type === "ok" ? "alert-ok" : "alert-err"}`;
+    }
+
+    function hideAlert(elId) {
+      const el = document.getElementById(elId);
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    function ensureInitialAppointments() {
+      const existing = loadJSON(STORAGE_KEYS.appts, null);
+      if (existing === null) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+        saveJSON(STORAGE_KEYS.appts, [
+          {
+            id: "seed-lunessa-1",
+            name: "Merve Aydın",
+            phone: "05452223344",
+            service: "Cilt Bakımı",
+            date: tomorrow,
+            time: "14:30",
+            note: "Cilt analizi ile birlikte",
+            status: "Onaylandı",
+            createdAt: new Date().toISOString()
+          }
+        ]);
+      }
+    }
+
+    const dateInput = document.getElementById("apptDate");
+    const slotsContainer = document.getElementById("timeSlots");
+    const timeHidden = document.getElementById("apptTime");
+
+    function initDateInput() {
+      const today = new Date().toISOString().split("T")[0];
+      dateInput.min = today;
+      dateInput.value = today;
+    }
+
+    function renderTimeSlots() {
+      const selectedDate = dateInput.value;
+      const appts = loadJSON(STORAGE_KEYS.appts, []);
+      slotsContainer.innerHTML = "";
+      timeHidden.value = "";
+
+      if (!selectedDate) return;
+
+      const takenTimes = new Set(
+        appts
+          .filter((a) => a.date === selectedDate && a.status !== "İptal Edildi")
+          .map((a) => a.time)
+      );
+
+      DEFAULT_SLOTS.forEach((slot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        btn.textContent = slot;
+
+        if (takenTimes.has(slot)) {
+          btn.disabled = true;
+          btn.title = "Bu saat dolu";
+        } else {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            timeHidden.value = slot;
+          });
+        }
+
+        slotsContainer.appendChild(btn);
+      });
+    }
+
+    dateInput.addEventListener("change", renderTimeSlots);
+
+    function syncFormWithCurrentUser() {
+      const currentPhone = loadJSON(STORAGE_KEYS.currentUser, null);
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      if (currentPhone) {
+        const u = users.find((x) => x.phone === currentPhone);
+        if (u) {
+          if (!document.getElementById("apptName").value) {
+            document.getElementById("apptName").value = u.name;
+          }
+          if (!document.getElementById("apptPhone").value) {
+            document.getElementById("apptPhone").value = u.phone;
+          }
+        }
+      }
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("bookingAlert");
+
+      const name = document.getElementById("apptName").value.trim();
+      const phone = normalizePhone(document.getElementById("apptPhone").value);
+      const service = document.getElementById("apptService").value;
+      const date = document.getElementById("apptDate").value;
+      const time = document.getElementById("apptTime").value;
+      const note = document.getElementById("apptNote").value.trim();
+
+      if (!name || !phone || !service || !date || !time) {
+        showAlert("bookingAlert", "Lütfen ad soyad, telefon, hizmet, gün ve saat seçimini tamamlayın.", "err");
+        return;
+      }
+
+      const appts = loadJSON(STORAGE_KEYS.appts, []);
+      const conflict = appts.some((a) => a.date === date && a.time === time && a.status !== "İptal Edildi");
+      if (conflict) {
+        showAlert("bookingAlert", "Seçilen gün ve saat az önce doldu. Lütfen başka bir saat seçin.", "err");
+        renderTimeSlots();
+        return;
+      }
+
+      const newAppt = {
+        id: "apt-" + Date.now(),
+        name,
+        phone,
+        service,
+        date,
+        time,
+        note,
+        status: "Onay Bekliyor",
+        createdAt: new Date().toISOString()
+      };
+
+      appts.push(newAppt);
+      saveJSON(STORAGE_KEYS.appts, appts);
+
+      showAlert("bookingAlert", `Randevunuz kaydedildi: ${date} • ${time} (${service}). Durum: Onay Bekliyor.`, "ok");
+      timeHidden.value = "";
+      document.getElementById("apptNote").value = "";
+      renderTimeSlots();
+      renderUserSection();
+      renderStaffDashboard();
+    });
+
+    document.getElementById("sendWaSummaryBtn").addEventListener("click", () => {
+      const name = document.getElementById("apptName").value.trim() || "Belirtilmedi";
+      const phone = document.getElementById("apptPhone").value.trim() || "Belirtilmedi";
+      const service = document.getElementById("apptService").value || "Belirtilmedi";
+      const date = document.getElementById("apptDate").value || "Belirtilmedi";
+      const time = document.getElementById("apptTime").value || "Saat seçilmedi";
+      const msg = `Merhaba Lunessa Beauty Lounge, randevu talebim:\n• Ad Soyad: ${name}\n• Telefon: ${phone}\n• Hizmet: ${service}\n• Gün: ${date}\n• Saat: ${time}`;
+      window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    tabLogin.addEventListener("click", () => {
+      hideAlert("authAlert");
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      loginForm.style.display = "block";
+      registerForm.style.display = "none";
+    });
+
+    tabRegister.addEventListener("click", () => {
+      hideAlert("authAlert");
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      registerForm.style.display = "block";
+      loginForm.style.display = "none";
+    });
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("authAlert");
+
+      const name = document.getElementById("regName").value.trim();
+      const phone = normalizePhone(document.getElementById("regPhone").value);
+      const pass = document.getElementById("regPass").value;
+
+      if (!name || phone.length < 10 || pass.length < 4) {
+        showAlert("authAlert", "Geçerli ad soyad, telefon ve en az 4 haneli şifre girin.", "err");
+        return;
+      }
+
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      if (users.some((u) => u.phone === phone)) {
+        showAlert("authAlert", "Bu telefon numarası ile zaten hesap açılmış. Giriş yapabilirsiniz.", "err");
+        return;
+      }
+
+      users.push({ name, phone, pass });
+      saveJSON(STORAGE_KEYS.users, users);
+      saveJSON(STORAGE_KEYS.currentUser, phone);
+
+      registerForm.reset();
+      showAlert("authAlert", "Hesabınız oluşturuldu ve giriş yapıldı.", "ok");
+      syncFormWithCurrentUser();
+      renderUserSection();
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("authAlert");
+
+      const phone = normalizePhone(document.getElementById("loginPhone").value);
+      const pass = document.getElementById("loginPass").value;
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      const found = users.find((u) => u.phone === phone && u.pass === pass);
+
+      if (!found) {
+        showAlert("authAlert", "Telefon numarası veya şifre hatalı.", "err");
+        return;
+      }
+
+      saveJSON(STORAGE_KEYS.currentUser, found.phone);
+      loginForm.reset();
+      hideAlert("authAlert");
+      syncFormWithCurrentUser();
+      renderUserSection();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
+      renderUserSection();
+    });
+
+    function getStatusBadgeClass(status) {
+      if (status === "Onaylandı") return "st-approved";
+      if (status === "İptal Edildi") return "st-cancelled";
+      return "st-pending";
+    }
+
+    function renderUserSection() {
+      const currentPhone = loadJSON(STORAGE_KEYS.currentUser, null);
+      const users = loadJSON(STORAGE_KEYS.users, []);
