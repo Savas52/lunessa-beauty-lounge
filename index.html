@@ -12,9 +12,9 @@
       --bg-card: rgba(24, 19, 32, 0.85);
       --gold: #e4c188;
       --gold-light: #f6e2be;
-      --gold-dim: rgba(228, 193, 136, 0.3);
+      --gold-dim: rgba(228, 193, 136, 0.32);
       --text-main: #f7f3ee;
-      --text-muted: #b8aebc;
+      --text-muted: #c2b7c7;
     }
 
     * {
@@ -25,7 +25,7 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 15%, #1d1429 0%, #0b0910 75%);
+      background: radial-gradient(circle at 50% 10%, #271838 0%, #110c1a 55%, #08060c 100%);
       color: var(--text-main);
       font-family: 'Montserrat', sans-serif;
       min-height: 100vh;
@@ -33,6 +33,39 @@
       line-height: 1.6;
     }
 
+    /* Uçuşan Kalp ve Işık Efektleri */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .fx-particle {
+      position: absolute;
+      bottom: -40px;
+      color: var(--gold);
+      opacity: 0;
+      animation: riseFx linear infinite;
+      text-shadow: 0 0 12px rgba(228, 193, 136, 0.65);
+    }
+
+    @keyframes riseFx {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      50% { transform: translateY(-50vh) translateX(16px) scale(1) rotate(12deg); opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% {
+        transform: translateY(-108vh) translateX(-14px) scale(1.15) rotate(-12deg);
+        opacity: 0;
+      }
+    }
+
+    /* Giriş Ekranı */
     #login-screen {
       position: fixed;
       inset: 0;
@@ -41,23 +74,23 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(28, 20, 40, 0.97) 0%, #09070d 100%);
+      background: radial-gradient(circle at center, rgba(35, 22, 50, 0.96) 0%, #09070d 100%);
     }
 
     .login-card {
       width: 100%;
       max-width: 390px;
-      background: linear-gradient(165deg, rgba(34, 25, 47, 0.96), rgba(16, 12, 22, 0.99));
+      background: linear-gradient(165deg, rgba(38, 27, 54, 0.96), rgba(16, 12, 22, 0.99));
       border: 1px solid var(--gold-dim);
       border-radius: 26px;
       padding: 34px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), 0 0 35px rgba(228, 193, 136, 0.1);
     }
 
     .lock-badge {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       margin: 0 auto 18px;
       border-radius: 50%;
       background: rgba(228, 193, 136, 0.14);
@@ -66,7 +99,8 @@
       align-items: center;
       justify-content: center;
       color: var(--gold);
-      font-size: 24px;
+      font-size: 26px;
+      box-shadow: 0 0 22px rgba(228, 193, 136, 0.25);
     }
 
     .login-subtitle {
@@ -79,7 +113,7 @@
 
     .login-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
+      font-size: 35px;
       font-weight: 700;
       color: var(--gold-light);
       margin-bottom: 8px;
@@ -106,7 +140,7 @@
     }
 
     .error-msg {
-      color: #f07c8e;
+      color: #f48294;
       font-size: 12px;
       min-height: 20px;
       margin-top: 8px;
@@ -118,7 +152,7 @@
       padding: 15px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #e4c188 0%, #c69b59 100%);
+      background: linear-gradient(135deg, #f0cf97 0%, #c69852 100%);
       color: #16111d;
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
@@ -126,6 +160,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
+      box-shadow: 0 10px 25px rgba(228, 193, 136, 0.25);
     }
 
     .demo-fill {
@@ -138,15 +173,7 @@
       padding: 6px;
     }
 
-    #main-content {
-      position: relative;
-      z-index: 2;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 84px 18px 64px;
-      display: none;
-    }
-
+    /* Üst Müzik Çalar */
     .music-bar {
       position: fixed;
       top: 14px;
@@ -155,13 +182,14 @@
       width: calc(100% - 32px);
       max-width: 500px;
       z-index: 50;
-      background: rgba(20, 15, 28, 0.92);
+      background: rgba(24, 17, 34, 0.92);
       border: 1px solid var(--gold-dim);
       border-radius: 50px;
       padding: 9px 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     }
 
     .song-title {
@@ -175,15 +203,25 @@
     }
 
     .play-toggle {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--gold-dim);
-      background: rgba(228, 193, 136, 0.15);
+      background: rgba(228, 193, 136, 0.18);
       color: var(--gold-light);
       font-size: 13px;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    /* Ana İçerik */
+    #main-content {
+      position: relative;
+      z-index: 5;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 84px 18px 68px;
+      display: none;
     }
 
     .hero {
@@ -199,16 +237,17 @@
     }
     .couple-names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 700;
       color: var(--gold-light);
-      line-height: 1.15;
+      line-height: 1.12;
       margin-bottom: 8px;
+      text-shadow: 0 4px 24px rgba(228, 193, 136, 0.25);
     }
     .hero-quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 18px;
+      font-size: 19px;
       color: var(--text-muted);
       margin-bottom: 20px;
     }
@@ -217,27 +256,42 @@
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--gold-dim);
-      background: linear-gradient(145deg, #2a1a35, #140e1d);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(155deg, #3a2048 0%, #1d1229 55%, #110b18 100%);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+      position: relative;
     }
     .photo-box img {
       width: 100%;
-      max-height: 360px;
+      max-height: 370px;
       object-fit: cover;
       display: block;
     }
-    .photo-placeholder {
-      padding: 46px 20px;
+    .photo-art-card {
+      padding: 56px 22px;
       text-align: center;
-      color: var(--gold-light);
+      background: radial-gradient(circle at 50% 30%, rgba(228, 193, 136, 0.22), rgba(20, 12, 30, 0.95));
+    }
+    .photo-art-heart {
+      font-size: 44px;
+      color: #f08a9d;
+      text-shadow: 0 0 24px rgba(240, 138, 157, 0.65);
+      margin-bottom: 10px;
+    }
+    .photo-art-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 26px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .photo-art-sub {
+      font-size: 12px;
+      color: var(--text-muted);
     }
     .photo-caption {
-      padding: 12px 16px;
-      background: rgba(12, 9, 18, 0.85);
+      padding: 13px 16px;
+      background: rgba(11, 8, 17, 0.9);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--gold-light);
       text-align: left;
     }
@@ -248,10 +302,11 @@
       border-radius: 22px;
       padding: 24px 18px;
       margin-bottom: 24px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
     }
     .section-heading {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 600;
       color: var(--gold-light);
       text-align: center;
@@ -270,15 +325,15 @@
       gap: 10px;
     }
     .time-box {
-      background: rgba(12, 9, 18, 0.85);
-      border: 1px solid rgba(228, 193, 136, 0.2);
+      background: rgba(12, 9, 18, 0.88);
+      border: 1px solid rgba(228, 193, 136, 0.22);
       border-radius: 14px;
       padding: 12px 6px;
       text-align: center;
     }
     .time-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 29px;
       font-weight: 700;
       color: var(--gold);
       line-height: 1.1;
@@ -310,7 +365,7 @@
     }
     .tl-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 21px;
       color: var(--text-main);
       margin: 2px 0;
     }
@@ -323,18 +378,19 @@
       text-align: center;
     }
     .wax-seal-btn {
-      width: 76px;
-      height: 76px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       border: 2px solid rgba(255, 224, 178, 0.45);
-      background: radial-gradient(circle at 30% 30%, #b8324a, #6e1426);
+      background: radial-gradient(circle at 30% 30%, #c63650, #721325);
       color: #fbe6c2;
-      font-size: 28px;
+      font-size: 29px;
       cursor: pointer;
       margin: 8px auto 10px;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 10px 25px rgba(198, 54, 80, 0.4);
     }
     .letter-paper {
       display: none;
@@ -346,7 +402,7 @@
       text-align: left;
       font-family: 'Cormorant Garamond', serif;
       font-size: 20px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .letter-sign {
       margin-top: 14px;
@@ -367,6 +423,8 @@
 </head>
 <body>
 
+  <div id="fx-layer"></div>
+
   <div id="login-screen">
     <div class="login-card">
       <div class="lock-badge">♥</div>
@@ -383,7 +441,7 @@
   </div>
 
   <div class="music-bar" id="music-bar">
-    <div class="song-title">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
+    <div class="song-title" id="song-label">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
     <button type="button" class="play-toggle" id="music-toggle-btn" onclick="muzikDegistir()">❚❚</button>
   </div>
 
@@ -398,8 +456,12 @@
       <p class="hero-quote">“Seninle geçen her saniye, ömrümün en güzel şiiri...”</p>
 
       <div class="photo-box">
-        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" onerror="this.style.display='none'; document.getElementById('ph-1').style.display='block';" />
-        <div class="photo-placeholder" id="ph-1" style="display:none;">Defne & Kerem • 1. Anı Fotoğrafı</div>
+        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" onerror="this.style.display='none'; document.getElementById('art-1').style.display='block';" />
+        <div class="photo-art-card" id="art-1" style="display:none;">
+          <div class="photo-art-heart">♥</div>
+          <div class="photo-art-title">Defne & Kerem</div>
+          <div class="photo-art-sub">foto1.jpg yüklendiğinde bu alanda kendi fotoğrafınız görünür</div>
+        </div>
         <div class="photo-caption">İlk bakışta başlayan o eşsiz hikaye...</div>
       </div>
     </section>
@@ -464,8 +526,12 @@
 
     <section class="hero">
       <div class="photo-box">
-        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" onerror="this.style.display='none'; document.getElementById('ph-2').style.display='block';" />
-        <div class="photo-placeholder" id="ph-2" style="display:none;">Sonsuzluğa Doğru El Ele • 2. Anı</div>
+        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" onerror="this.style.display='none'; document.getElementById('art-2').style.display='block';" />
+        <div class="photo-art-card" id="art-2" style="display:none;">
+          <div class="photo-art-heart">✦ ♥ ✦</div>
+          <div class="photo-art-title">Sonsuzluğa Doğru El Ele</div>
+          <div class="photo-art-sub">foto2.jpg yüklendiğinde bu alanda ikinci fotoğrafınız görünür</div>
+        </div>
         <div class="photo-caption">Yan yana olduğumuz her yer bize yuva.</div>
       </div>
     </section>
@@ -487,92 +553,38 @@
     var DOGRU_SIFRE = "14022024";
     var BASLANGIC_TARIHI = "2024-02-14T00:00:00";
     var isPlaying = false;
+    var audioCtx = null;
+    var melodiTimer = null;
 
-    function formatTarih(el) {
-      var val = el.value.replace(/\D/g, "");
-      if (val.length > 2 && val.length <= 4) {
-        val = val.slice(0, 2) + "." + val.slice(2);
-      } else if (val.length > 4) {
-        val = val.slice(0, 2) + "." + val.slice(2, 4) + "." + val.slice(4, 8);
-      }
-      el.value = val;
-      document.getElementById("error-msg").textContent = "";
-    }
-
-    function demoDoldur() {
-      document.getElementById("secret-date").value = "14.02.2024";
-      document.getElementById("error-msg").textContent = "";
-    }
-
-    function kilidiAc() {
-      var input = document.getElementById("secret-date").value.replace(/\D/g, "");
-      if (input === DOGRU_SIFRE) {
-        document.getElementById("login-screen").style.display = "none";
-        document.getElementById("main-content").style.display = "block";
-        document.getElementById("music-bar").style.display = "flex";
-        muzigiBaslat();
-      } else {
-        document.getElementById("error-msg").textContent = "Bu tarih özel günümüz değil, tekrar dene ♥";
+    function efektleriOlustur() {
+      var layer = document.getElementById("fx-layer");
+      var semboller = ["♥", "✦", "♡", "✧"];
+      for (var i = 0; i < 18; i++) {
+        var span = document.createElement("span");
+        span.className = "fx-particle";
+        span.textContent = semboller[i % semboller.length];
+        span.style.left = (Math.random() * 94) + "%";
+        span.style.fontSize = (12 + Math.random() * 14) + "px";
+        span.style.animationDuration = (8 + Math.random() * 9) + "s";
+        span.style.animationDelay = (Math.random() * 6) + "s";
+        layer.appendChild(span);
       }
     }
 
-    function muzigiBaslat() {
-      isPlaying = true;
-      document.getElementById("music-toggle-btn").textContent = "❚❚";
+    function dahiliMelodiBaslat() {
       try {
-        var audio = document.getElementById("bg-audio");
-        var p = audio.play();
-        if (p && p.catch) {
-          p.catch(function() {});
-        }
-      } catch (e) {}
-    }
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
 
-    function muzikDegistir() {
-      var audio = document.getElementById("bg-audio");
-      var btn = document.getElementById("music-toggle-btn");
-      if (isPlaying) {
-        isPlaying = false;
-        btn.textContent = "▶";
-        try { audio.pause(); } catch (e) {}
-      } else {
-        muzigiBaslat();
-      }
-    }
+        var notalar = [329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 329.63];
+        var adim = 0;
+        if (melodiTimer) clearInterval(melodiTimer);
 
-    function mektupAc() {
-      var paper = document.getElementById("letter-paper");
-      paper.style.display = (paper.style.display === "block") ? "none" : "block";
-    }
-
-    function sayaciGuncelle() {
-      var start = new Date(BASLANGIC_TARIHI);
-      var now = new Date();
-      var diff = Math.max(0, now - start);
-
-      var totalSeconds = Math.floor(diff / 1000);
-      var secs = totalSeconds % 60;
-      var totalMinutes = Math.floor(totalSeconds / 60);
-      var mins = totalMinutes % 60;
-      var totalHours = Math.floor(totalMinutes / 60);
-      var hours = totalHours % 24;
-      var totalDays = Math.floor(totalHours / 24);
-
-      var years = Math.floor(totalDays / 365);
-      var remDays = totalDays % 365;
-      var months = Math.floor(remDays / 30);
-      var days = remDays % 30;
-
-      document.getElementById("t-years").textContent = years;
-      document.getElementById("t-months").textContent = months;
-      document.getElementById("t-days").textContent = days;
-      document.getElementById("t-hours").textContent = (hours < 10 ? "0" : "") + hours;
-      document.getElementById("t-mins").textContent = (mins < 10 ? "0" : "") + mins;
-      document.getElementById("t-secs").textContent = (secs < 10 ? "0" : "") + secs;
-    }
-
-    setInterval(sayaciGuncelle, 1000);
-    sayaciGuncelle();
-  </script>
-</body>
-</html>
+        melodiTimer = setInterval(function() {
+          if (!isPlaying || !audioCtx) return;
+          var simdi = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "
