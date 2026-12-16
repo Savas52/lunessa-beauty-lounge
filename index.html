@@ -6,13 +6,13 @@
   <title>Defne & Kerem | Sonsuz Hikayemiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-card: rgba(24, 19, 32, 0.82);
+      --bg-card: rgba(24, 19, 32, 0.85);
       --gold: #e4c188;
       --gold-light: #f6e2be;
-      --gold-dim: rgba(228, 193, 136, 0.28);
+      --gold-dim: rgba(228, 193, 136, 0.3);
       --text-main: #f7f3ee;
       --text-muted: #b8aebc;
     }
@@ -41,19 +41,13 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(28, 20, 40, 0.96) 0%, #09070d 100%);
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-    }
-    #login-screen.unlocked {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(28, 20, 40, 0.97) 0%, #09070d 100%);
     }
 
     .login-card {
       width: 100%;
       max-width: 390px;
-      background: linear-gradient(165deg, rgba(34, 25, 47, 0.95), rgba(16, 12, 22, 0.98));
+      background: linear-gradient(165deg, rgba(34, 25, 47, 0.96), rgba(16, 12, 22, 0.99));
       border: 1px solid var(--gold-dim);
       border-radius: 26px;
       padding: 34px 24px;
@@ -66,7 +60,7 @@
       height: 62px;
       margin: 0 auto 18px;
       border-radius: 50%;
-      background: rgba(228, 193, 136, 0.12);
+      background: rgba(228, 193, 136, 0.14);
       border: 1px solid var(--gold-dim);
       display: flex;
       align-items: center;
@@ -102,39 +96,26 @@
       padding: 14px 16px;
       border-radius: 14px;
       border: 1px solid var(--gold-dim);
-      background: rgba(10, 8, 15, 0.85);
+      background: rgba(10, 8, 15, 0.9);
       color: var(--gold-light);
       font-family: 'Montserrat', sans-serif;
-      font-size: 17px;
+      font-size: 18px;
       letter-spacing: 3px;
       text-align: center;
       outline: none;
-    }
-    .date-input:focus {
-      border-color: var(--gold);
-    }
-
-    .shake {
-      animation: shakeAnim 0.4s ease;
-      border-color: #e05a6d !important;
-    }
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
     }
 
     .error-msg {
       color: #f07c8e;
       font-size: 12px;
-      min-height: 18px;
+      min-height: 20px;
       margin-top: 8px;
     }
 
     .unlock-btn {
       width: 100%;
       margin-top: 10px;
-      padding: 14px;
+      padding: 15px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, #e4c188 0%, #c69b59 100%);
@@ -150,10 +131,11 @@
     .demo-fill {
       display: inline-block;
       margin-top: 16px;
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--gold);
       text-decoration: underline;
       cursor: pointer;
+      padding: 6px;
     }
 
     #main-content {
@@ -164,9 +146,6 @@
       padding: 84px 18px 64px;
       display: none;
     }
-    #main-content.visible {
-      display: block;
-    }
 
     .music-bar {
       position: fixed;
@@ -176,16 +155,13 @@
       width: calc(100% - 32px);
       max-width: 500px;
       z-index: 50;
-      background: rgba(20, 15, 28, 0.9);
+      background: rgba(20, 15, 28, 0.92);
       border: 1px solid var(--gold-dim);
       border-radius: 50px;
       padding: 9px 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
-    }
-    .music-bar.visible {
-      display: flex;
     }
 
     .song-title {
@@ -243,7 +219,6 @@
       border: 1px solid var(--gold-dim);
       background: linear-gradient(145deg, #2a1a35, #140e1d);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-      cursor: pointer;
     }
     .photo-box img {
       width: 100%;
@@ -295,8 +270,8 @@
       gap: 10px;
     }
     .time-box {
-      background: rgba(12, 9, 18, 0.8);
-      border: 1px solid rgba(228, 193, 136, 0.18);
+      background: rgba(12, 9, 18, 0.85);
+      border: 1px solid rgba(228, 193, 136, 0.2);
       border-radius: 14px;
       padding: 12px 6px;
       text-align: center;
@@ -373,34 +348,12 @@
       font-size: 20px;
       line-height: 1.6;
     }
-    .letter-paper.open {
-      display: block;
-    }
     .letter-sign {
       margin-top: 14px;
       text-align: right;
       font-weight: 700;
       font-style: italic;
       color: #7c2434;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(5, 4, 8, 0.94);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .lightbox.active {
-      display: flex;
-    }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 85vh;
-      border-radius: 14px;
     }
 
     footer {
@@ -418,20 +371,20 @@
     <div class="login-card">
       <div class="lock-badge">♥</div>
       <div class="login-subtitle">Özel Anı Kasası</div>
-      <h1 class="login-title" id="login-couple-title">Defne & Kerem</h1>
+      <h1 class="login-title">Defne & Kerem</h1>
       <p class="login-desc">Hikayemize giriş yapmak için özel tarihimizi gir.</p>
 
-      <input type="text" id="secret-date" class="date-input" placeholder="GG.AA.YYYY" maxlength="10" autocomplete="off" />
+      <input type="text" id="secret-date" class="date-input" placeholder="14.02.2024" maxlength="10" oninput="formatTarih(this)" />
       <div class="error-msg" id="error-msg"></div>
 
-      <button type="button" class="unlock-btn" id="unlock-btn">Kilidi Aç</button>
-      <span class="demo-fill" id="demo-fill-btn">Demo Şifreyi Doldur (14.02.2024)</span>
+      <button type="button" class="unlock-btn" onclick="kilidiAc()">Kilidi Aç</button>
+      <div class="demo-fill" onclick="demoDoldur()">Demo Şifreyi Doldur (14.02.2024)</div>
     </div>
   </div>
 
   <div class="music-bar" id="music-bar">
-    <div class="song-title" id="song-name-display">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
-    <button type="button" class="play-toggle" id="music-toggle-btn">❚❚</button>
+    <div class="song-title">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
+    <button type="button" class="play-toggle" id="music-toggle-btn" onclick="muzikDegistir()">❚❚</button>
   </div>
 
   <audio id="bg-audio" loop preload="auto">
@@ -441,11 +394,11 @@
   <main id="main-content">
     <section class="hero">
       <div class="hero-tag">Sonsuzluğa Atılan İlk Adım</div>
-      <h2 class="couple-names" id="hero-couple-names">Defne & Kerem</h2>
+      <h2 class="couple-names">Defne & Kerem</h2>
       <p class="hero-quote">“Seninle geçen her saniye, ömrümün en güzel şiiri...”</p>
 
-      <div class="photo-box" id="box-1">
-        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" />
+      <div class="photo-box">
+        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" onerror="this.style.display='none'; document.getElementById('ph-1').style.display='block';" />
         <div class="photo-placeholder" id="ph-1" style="display:none;">Defne & Kerem • 1. Anı Fotoğrafı</div>
         <div class="photo-caption">İlk bakışta başlayan o eşsiz hikaye...</div>
       </div>
@@ -453,7 +406,7 @@
 
     <section class="section-card">
       <h3 class="section-heading">Birlikte Geçen Zamanımız</h3>
-      <p class="section-sub" id="start-date-subtitle">14 Şubat 2024'ten beri kalbim seninle atıyor</p>
+      <p class="section-sub">14 Şubat 2024'ten beri kalbim seninle atıyor</p>
       <div class="timer-grid">
         <div class="time-box">
           <div class="time-num" id="t-years">0</div>
@@ -485,12 +438,33 @@
     <section class="section-card">
       <h3 class="section-heading">Hikayemizin İzleri</h3>
       <p class="section-sub">Unutulmaz anlarımızdan satır başları</p>
-      <div class="timeline" id="timeline-list"></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">14 ŞUBAT 2024</div>
+          <div class="tl-title">Gözlerinin İçinde Kaybolduğum Gün</div>
+          <div class="tl-text">O gün zaman durdu; kalabalığın ortasında sadece senin sesini duydum.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">22 MART 2024</div>
+          <div class="tl-title">İlk Kahvemiz ve Bitmeyen Sohbetimiz</div>
+          <div class="tl-text">Saatlerin nasıl geçtiğini anlamadığımız, gülüşünün aklıma kazındığı akşam.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">18 AĞUSTOS 2024</div>
+          <div class="tl-title">Birlikte İlk Gün Batımımız</div>
+          <div class="tl-text">Elini tuttuğum an dünyanın bütün yorgunluğu omuzlarımdan kalktı.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">SONSUZA DEK</div>
+          <div class="tl-title">Gelecekteki Tüm Yarınlarımız</div>
+          <div class="tl-text">İyi ki varsın, iyi ki benim küçük dünyamın en büyük mucizesisin.</div>
+        </div>
+      </div>
     </section>
 
     <section class="hero">
-      <div class="photo-box" id="box-2">
-        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" />
+      <div class="photo-box">
+        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" onerror="this.style.display='none'; document.getElementById('ph-2').style.display='block';" />
         <div class="photo-placeholder" id="ph-2" style="display:none;">Sonsuzluğa Doğru El Ele • 2. Anı</div>
         <div class="photo-caption">Yan yana olduğumuz her yer bize yuva.</div>
       </div>
@@ -499,158 +473,106 @@
     <section class="section-card letter-wrapper">
       <h3 class="section-heading">Sana Özel Bir Not</h3>
       <p class="section-sub">Mektubu okumak için mühre dokun</p>
-      <button type="button" class="wax-seal-btn" id="open-letter-btn">♥</button>
+      <button type="button" class="wax-seal-btn" onclick="mektupAc()">♥</button>
       <div class="letter-paper" id="letter-paper">
-        <p id="letter-body"></p>
-        <div class="letter-sign" id="letter-signature"></div>
+        <p>Canım sevgilim, hayatıma girdiğin günden beri her sabah daha anlamlı, her gece daha huzurlu. Küçücük dünyamda bir bilsen seni nasıl sevdiğimi, kelimeler yetmez anlatmaya. Yanımda olduğun her an için binlerce kez şükrediyorum. İyi ki benimsin, iyi ki bizim hikayemiz...</p>
+        <div class="letter-sign">Seni her şeyden çok seven, Kerem</div>
       </div>
     </section>
 
     <footer>Sonsuza dek seninle • Özel Dijital Anı</footer>
   </main>
 
-  <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="Büyük Görünüm" />
-  </div>
-
   <script>
-    const AYARLAR = {
-      ciftIsimleri: "Defne & Kerem",
-      girisSifresi: "14.02.2024",
-      baslangicTarihiISO: "2024-02-14T00:00:00",
-      baslangicAltYazi: "14 Şubat 2024'ten beri kalbim seninle atıyor",
-      sarkiAdi: "Küçücük Dünyamda Bir Bilsen Seni ♪",
-      zamanTuneli: [
-        {
-          tarih: "14 ŞUBAT 2024",
-          baslik: "Gözlerinin İçinde Kaybolduğum Gün",
-          aciklama: "O gün zaman durdu; kalabalığın ortasında sadece senin sesini duydum."
-        },
-        {
-          tarih: "22 MART 2024",
-          baslik: "İlk Kahvemiz ve Bitmeyen Sohbetimiz",
-          aciklama: "Saatlerin nasıl geçtiğini anlamadığımız, gülüşünün aklıma kazındığı akşam."
-        },
-        {
-          tarih: "18 AĞUSTOS 2024",
-          baslik: "Birlikte İlk Gün Batımımız",
-          aciklama: "Elini tuttuğum an dünyanın bütün yorgunluğu omuzlarımdan kalktı."
-        },
-        {
-          tarih: "SONSUZA DEK",
-          baslik: "Gelecekteki Tüm Yarınlarımız",
-          aciklama: "İyi ki varsın, iyi ki benim küçük dünyamın en büyük mucizesisin."
-        }
-      ],
-      mektupMetni: "Canım sevgilim, hayatıma girdiğin günden beri her sabah daha anlamlı, her gece daha huzurlu. Küçücük dünyamda bir bilsen seni nasıl sevdiğimi, kelimeler yetmez anlatmaya. Yanımda olduğun her an için binlerce kez şükrediyorum. İyi ki benimsin, iyi ki bizim hikayemiz...",
-      mektupImza: "Seni her şeyden çok seven, Kerem"
-    };
+    var DOGRU_SIFRE = "14022024";
+    var BASLANGIC_TARIHI = "2024-02-14T00:00:00";
+    var isPlaying = false;
 
-    document.getElementById("login-couple-title").textContent = AYARLAR.ciftIsimleri;
-    document.getElementById("hero-couple-names").textContent = AYARLAR.ciftIsimleri;
-    document.getElementById("start-date-subtitle").textContent = AYARLAR.baslangicAltYazi;
-    document.getElementById("song-name-display").textContent = AYARLAR.sarkiAdi;
-    document.getElementById("letter-body").textContent = AYARLAR.mektupMetni;
-    document.getElementById("letter-signature").textContent = AYARLAR.mektupImza;
-
-    function gorselKontrol(imgId, phId, boxId) {
-      const img = document.getElementById(imgId);
-      const ph = document.getElementById(phId);
-      const box = document.getElementById(boxId);
-
-      img.onerror = function() {
-        img.style.display = "none";
-        ph.style.display = "block";
-      };
-
-      box.addEventListener("click", function() {
-        if (img.style.display !== "none" && img.complete && img.naturalWidth > 0) {
-          document.getElementById("lightbox-img").src = img.src;
-          document.getElementById("lightbox").classList.add("active");
-        }
-      });
-    }
-    gorselKontrol("photo-1", "ph-1", "box-1");
-    gorselKontrol("photo-2", "ph-2", "box-2");
-
-    document.getElementById("lightbox").addEventListener("click", function() {
-      this.classList.remove("active");
-    });
-
-    const tlList = document.getElementById("timeline-list");
-    AYARLAR.zamanTuneli.forEach(function(item) {
-      const div = document.createElement("div");
-      div.className = "tl-item";
-      div.innerHTML =
-        '<div class="tl-date">' + item.tarih + '</div>' +
-        '<div class="tl-title">' + item.baslik + '</div>' +
-        '<div class="tl-text">' + item.aciklama + '</div>';
-      tlList.appendChild(div);
-    });
-
-    let isPlaying = false;
-    let audioCtx = null;
-    let synthInterval = null;
-    const bgAudio = document.getElementById("bg-audio");
-    const toggleBtn = document.getElementById("music-toggle-btn");
-
-    function startRomanticSynth() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      const notes = [329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 329.63];
-      let step = 0;
-
-      if (synthInterval) clearInterval(synthInterval);
-      synthInterval = setInterval(function() {
-        if (!isPlaying) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(notes[step % notes.length], now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.0);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.05);
-        step++;
-      }, 680);
-    }
-
-    function playMusic() {
-      isPlaying = true;
-      toggleBtn.textContent = "❚❚";
-      const p = bgAudio.play();
-      if (p && p.catch) {
-        p.catch(function() {
-          startRomanticSynth();
-        });
-      }
-    }
-
-    function pauseMusic() {
-      isPlaying = false;
-      toggleBtn.textContent = "▶";
-      bgAudio.pause();
-      if (synthInterval) clearInterval(synthInterval);
-    }
-
-    toggleBtn.addEventListener("click", function() {
-      if (isPlaying) pauseMusic();
-      else playMusic();
-    });
-
-    const dateInput = document.getElementById("secret-date");
-    const errorMsg = document.getElementById("error-msg");
-
-    dateInput.addEventListener("input", function(e) {
-      let val = e.target.value.replace(/\D/g, "");
+    function formatTarih(el) {
+      var val = el.value.replace(/\D/g, "");
       if (val.length > 2 && val.length <= 4) {
         val = val.slice(0, 2) + "." + val.slice(2);
       } else if (val.length > 4) {
-        val = val.slice(0, 2) + "." + val.slice(2, 4) + "." + val.
+        val = val.slice(0, 2) + "." + val.slice(2, 4) + "." + val.slice(4, 8);
+      }
+      el.value = val;
+      document.getElementById("error-msg").textContent = "";
+    }
+
+    function demoDoldur() {
+      document.getElementById("secret-date").value = "14.02.2024";
+      document.getElementById("error-msg").textContent = "";
+    }
+
+    function kilidiAc() {
+      var input = document.getElementById("secret-date").value.replace(/\D/g, "");
+      if (input === DOGRU_SIFRE) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+        document.getElementById("music-bar").style.display = "flex";
+        muzigiBaslat();
+      } else {
+        document.getElementById("error-msg").textContent = "Bu tarih özel günümüz değil, tekrar dene ♥";
+      }
+    }
+
+    function muzigiBaslat() {
+      isPlaying = true;
+      document.getElementById("music-toggle-btn").textContent = "❚❚";
+      try {
+        var audio = document.getElementById("bg-audio");
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function() {});
+        }
+      } catch (e) {}
+    }
+
+    function muzikDegistir() {
+      var audio = document.getElementById("bg-audio");
+      var btn = document.getElementById("music-toggle-btn");
+      if (isPlaying) {
+        isPlaying = false;
+        btn.textContent = "▶";
+        try { audio.pause(); } catch (e) {}
+      } else {
+        muzigiBaslat();
+      }
+    }
+
+    function mektupAc() {
+      var paper = document.getElementById("letter-paper");
+      paper.style.display = (paper.style.display === "block") ? "none" : "block";
+    }
+
+    function sayaciGuncelle() {
+      var start = new Date(BASLANGIC_TARIHI);
+      var now = new Date();
+      var diff = Math.max(0, now - start);
+
+      var totalSeconds = Math.floor(diff / 1000);
+      var secs = totalSeconds % 60;
+      var totalMinutes = Math.floor(totalSeconds / 60);
+      var mins = totalMinutes % 60;
+      var totalHours = Math.floor(totalMinutes / 60);
+      var hours = totalHours % 24;
+      var totalDays = Math.floor(totalHours / 24);
+
+      var years = Math.floor(totalDays / 365);
+      var remDays = totalDays % 365;
+      var months = Math.floor(remDays / 30);
+      var days = remDays % 30;
+
+      document.getElementById("t-years").textContent = years;
+      document.getElementById("t-months").textContent = months;
+      document.getElementById("t-days").textContent = days;
+      document.getElementById("t-hours").textContent = (hours < 10 ? "0" : "") + hours;
+      document.getElementById("t-mins").textContent = (mins < 10 ? "0" : "") + mins;
+      document.getElementById("t-secs").textContent = (secs < 10 ? "0" : "") + secs;
+    }
+
+    setInterval(sayaciGuncelle, 1000);
+    sayaciGuncelle();
+  </script>
+</body>
+</html>
