@@ -371,3 +371,286 @@
       text-align: left;
       font-family: 'Cormorant Garamond', serif;
       font-size: 20px;
+      line-height: 1.6;
+    }
+    .letter-paper.open {
+      display: block;
+    }
+    .letter-sign {
+      margin-top: 14px;
+      text-align: right;
+      font-weight: 700;
+      font-style: italic;
+      color: #7c2434;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 4, 8, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="lock-badge">♥</div>
+      <div class="login-subtitle">Özel Anı Kasası</div>
+      <h1 class="login-title" id="login-couple-title">Defne & Kerem</h1>
+      <p class="login-desc">Hikayemize giriş yapmak için özel tarihimizi gir.</p>
+
+      <input type="text" id="secret-date" class="date-input" placeholder="GG.AA.YYYY" maxlength="10" autocomplete="off" />
+      <div class="error-msg" id="error-msg"></div>
+
+      <button type="button" class="unlock-btn" id="unlock-btn">Kilidi Aç</button>
+      <span class="demo-fill" id="demo-fill-btn">Demo Şifreyi Doldur (14.02.2024)</span>
+    </div>
+  </div>
+
+  <div class="music-bar" id="music-bar">
+    <div class="song-title" id="song-name-display">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
+    <button type="button" class="play-toggle" id="music-toggle-btn">❚❚</button>
+  </div>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="muzik.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-tag">Sonsuzluğa Atılan İlk Adım</div>
+      <h2 class="couple-names" id="hero-couple-names">Defne & Kerem</h2>
+      <p class="hero-quote">“Seninle geçen her saniye, ömrümün en güzel şiiri...”</p>
+
+      <div class="photo-box" id="box-1">
+        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" />
+        <div class="photo-placeholder" id="ph-1" style="display:none;">Defne & Kerem • 1. Anı Fotoğrafı</div>
+        <div class="photo-caption">İlk bakışta başlayan o eşsiz hikaye...</div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-heading">Birlikte Geçen Zamanımız</h3>
+      <p class="section-sub" id="start-date-subtitle">14 Şubat 2024'ten beri kalbim seninle atıyor</p>
+      <div class="timer-grid">
+        <div class="time-box">
+          <div class="time-num" id="t-years">0</div>
+          <div class="time-label">Yıl</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="t-months">0</div>
+          <div class="time-label">Ay</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="t-days">0</div>
+          <div class="time-label">Gün</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="t-hours">0</div>
+          <div class="time-label">Saat</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="t-mins">0</div>
+          <div class="time-label">Dakika</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="t-secs">0</div>
+          <div class="time-label">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-heading">Hikayemizin İzleri</h3>
+      <p class="section-sub">Unutulmaz anlarımızdan satır başları</p>
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+
+    <section class="hero">
+      <div class="photo-box" id="box-2">
+        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" />
+        <div class="photo-placeholder" id="ph-2" style="display:none;">Sonsuzluğa Doğru El Ele • 2. Anı</div>
+        <div class="photo-caption">Yan yana olduğumuz her yer bize yuva.</div>
+      </div>
+    </section>
+
+    <section class="section-card letter-wrapper">
+      <h3 class="section-heading">Sana Özel Bir Not</h3>
+      <p class="section-sub">Mektubu okumak için mühre dokun</p>
+      <button type="button" class="wax-seal-btn" id="open-letter-btn">♥</button>
+      <div class="letter-paper" id="letter-paper">
+        <p id="letter-body"></p>
+        <div class="letter-sign" id="letter-signature"></div>
+      </div>
+    </section>
+
+    <footer>Sonsuza dek seninle • Özel Dijital Anı</footer>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="Büyük Görünüm" />
+  </div>
+
+  <script>
+    const AYARLAR = {
+      ciftIsimleri: "Defne & Kerem",
+      girisSifresi: "14.02.2024",
+      baslangicTarihiISO: "2024-02-14T00:00:00",
+      baslangicAltYazi: "14 Şubat 2024'ten beri kalbim seninle atıyor",
+      sarkiAdi: "Küçücük Dünyamda Bir Bilsen Seni ♪",
+      zamanTuneli: [
+        {
+          tarih: "14 ŞUBAT 2024",
+          baslik: "Gözlerinin İçinde Kaybolduğum Gün",
+          aciklama: "O gün zaman durdu; kalabalığın ortasında sadece senin sesini duydum."
+        },
+        {
+          tarih: "22 MART 2024",
+          baslik: "İlk Kahvemiz ve Bitmeyen Sohbetimiz",
+          aciklama: "Saatlerin nasıl geçtiğini anlamadığımız, gülüşünün aklıma kazındığı akşam."
+        },
+        {
+          tarih: "18 AĞUSTOS 2024",
+          baslik: "Birlikte İlk Gün Batımımız",
+          aciklama: "Elini tuttuğum an dünyanın bütün yorgunluğu omuzlarımdan kalktı."
+        },
+        {
+          tarih: "SONSUZA DEK",
+          baslik: "Gelecekteki Tüm Yarınlarımız",
+          aciklama: "İyi ki varsın, iyi ki benim küçük dünyamın en büyük mucizesisin."
+        }
+      ],
+      mektupMetni: "Canım sevgilim, hayatıma girdiğin günden beri her sabah daha anlamlı, her gece daha huzurlu. Küçücük dünyamda bir bilsen seni nasıl sevdiğimi, kelimeler yetmez anlatmaya. Yanımda olduğun her an için binlerce kez şükrediyorum. İyi ki benimsin, iyi ki bizim hikayemiz...",
+      mektupImza: "Seni her şeyden çok seven, Kerem"
+    };
+
+    document.getElementById("login-couple-title").textContent = AYARLAR.ciftIsimleri;
+    document.getElementById("hero-couple-names").textContent = AYARLAR.ciftIsimleri;
+    document.getElementById("start-date-subtitle").textContent = AYARLAR.baslangicAltYazi;
+    document.getElementById("song-name-display").textContent = AYARLAR.sarkiAdi;
+    document.getElementById("letter-body").textContent = AYARLAR.mektupMetni;
+    document.getElementById("letter-signature").textContent = AYARLAR.mektupImza;
+
+    function gorselKontrol(imgId, phId, boxId) {
+      const img = document.getElementById(imgId);
+      const ph = document.getElementById(phId);
+      const box = document.getElementById(boxId);
+
+      img.onerror = function() {
+        img.style.display = "none";
+        ph.style.display = "block";
+      };
+
+      box.addEventListener("click", function() {
+        if (img.style.display !== "none" && img.complete && img.naturalWidth > 0) {
+          document.getElementById("lightbox-img").src = img.src;
+          document.getElementById("lightbox").classList.add("active");
+        }
+      });
+    }
+    gorselKontrol("photo-1", "ph-1", "box-1");
+    gorselKontrol("photo-2", "ph-2", "box-2");
+
+    document.getElementById("lightbox").addEventListener("click", function() {
+      this.classList.remove("active");
+    });
+
+    const tlList = document.getElementById("timeline-list");
+    AYARLAR.zamanTuneli.forEach(function(item) {
+      const div = document.createElement("div");
+      div.className = "tl-item";
+      div.innerHTML =
+        '<div class="tl-date">' + item.tarih + '</div>' +
+        '<div class="tl-title">' + item.baslik + '</div>' +
+        '<div class="tl-text">' + item.aciklama + '</div>';
+      tlList.appendChild(div);
+    });
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    const bgAudio = document.getElementById("bg-audio");
+    const toggleBtn = document.getElementById("music-toggle-btn");
+
+    function startRomanticSynth() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const notes = [329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 329.63];
+      let step = 0;
+
+      if (synthInterval) clearInterval(synthInterval);
+      synthInterval = setInterval(function() {
+        if (!isPlaying) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.0);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.05);
+        step++;
+      }, 680);
+    }
+
+    function playMusic() {
+      isPlaying = true;
+      toggleBtn.textContent = "❚❚";
+      const p = bgAudio.play();
+      if (p && p.catch) {
+        p.catch(function() {
+          startRomanticSynth();
+        });
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      toggleBtn.textContent = "▶";
+      bgAudio.pause();
+      if (synthInterval) clearInterval(synthInterval);
+    }
+
+    toggleBtn.addEventListener("click", function() {
+      if (isPlaying) pauseMusic();
+      else playMusic();
+    });
+
+    const dateInput = document.getElementById("secret-date");
+    const errorMsg = document.getElementById("error-msg");
+
+    dateInput.addEventListener("input", function(e) {
+      let val = e.target.value.replace(/\D/g, "");
+      if (val.length > 2 && val.length <= 4) {
+        val = val.slice(0, 2) + "." + val.slice(2);
+      } else if (val.length > 4) {
+        val = val.slice(0, 2) + "." + val.slice(2, 4) + "." + val.
