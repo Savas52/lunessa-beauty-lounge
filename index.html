@@ -2,589 +2,338 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Defne & Kerem | Sonsuz Hikayemiz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defne & Kerem</title>
   <style>
-    :root {
-      --bg-card: rgba(24, 19, 32, 0.85);
-      --gold: #e4c188;
-      --gold-light: #f6e2be;
-      --gold-dim: rgba(228, 193, 136, 0.32);
-      --text-main: #f7f3ee;
-      --text-muted: #c2b7c7;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 50% 10%, #271838 0%, #110c1a 55%, #08060c 100%);
-      color: var(--text-main);
-      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #2a183b 0%, #0d0914 75%);
+      color: #f7f3ee;
+      font-family: Arial, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.6;
     }
 
-    /* Uçuşan Kalp ve Işık Efektleri */
-    #fx-layer {
+    #giris-ekrani {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .fx-particle {
-      position: absolute;
-      bottom: -40px;
-      color: var(--gold);
-      opacity: 0;
-      animation: riseFx linear infinite;
-      text-shadow: 0 0 12px rgba(228, 193, 136, 0.65);
-    }
-
-    @keyframes riseFx {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
-        opacity: 0;
-      }
-      15% { opacity: 0.85; }
-      50% { transform: translateY(-50vh) translateX(16px) scale(1) rotate(12deg); opacity: 0.7; }
-      85% { opacity: 0.5; }
-      100% {
-        transform: translateY(-108vh) translateX(-14px) scale(1.15) rotate(-12deg);
-        opacity: 0;
-      }
-    }
-
-    /* Giriş Ekranı */
-    #login-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
+      z-index: 999;
+      background: #0d0914;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, rgba(35, 22, 50, 0.96) 0%, #09070d 100%);
+      padding: 20px;
     }
 
-    .login-card {
+    .kutu {
       width: 100%;
-      max-width: 390px;
-      background: linear-gradient(165deg, rgba(38, 27, 54, 0.96), rgba(16, 12, 22, 0.99));
-      border: 1px solid var(--gold-dim);
-      border-radius: 26px;
-      padding: 34px 24px;
+      max-width: 360px;
+      background: #1b1226;
+      border: 1px solid #d4af6a;
+      border-radius: 20px;
+      padding: 28px 20px;
       text-align: center;
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), 0 0 35px rgba(228, 193, 136, 0.1);
     }
 
-    .lock-badge {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: rgba(228, 193, 136, 0.14);
-      border: 1px solid var(--gold-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 26px;
-      box-shadow: 0 0 22px rgba(228, 193, 136, 0.25);
-    }
-
-    .login-subtitle {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .login-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 35px;
-      font-weight: 700;
-      color: var(--gold-light);
+    .kutu h1 {
+      color: #f3d59b;
+      font-size: 28px;
       margin-bottom: 8px;
     }
 
-    .login-desc {
+    .kutu p {
+      color: #c8bdd4;
       font-size: 13px;
-      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tarih-input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #d4af6a;
+      background: #0f0a16;
+      color: #fff;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hata {
+      color: #ff7b93;
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .ac-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #e2bc76;
+      color: #16101d;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .yardim-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: #d4af6a;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    #ana-sayfa {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .baslik-alan {
+      text-align: center;
       margin-bottom: 22px;
     }
 
-    .date-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(10, 8, 15, 0.9);
-      color: var(--gold-light);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 18px;
-      letter-spacing: 3px;
-      text-align: center;
-      outline: none;
-    }
-
-    .error-msg {
-      color: #f48294;
-      font-size: 12px;
-      min-height: 20px;
-      margin-top: 8px;
-    }
-
-    .unlock-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 15px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f0cf97 0%, #c69852 100%);
-      color: #16111d;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(228, 193, 136, 0.25);
-    }
-
-    .demo-fill {
-      display: inline-block;
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--gold);
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    /* Üst Müzik Çalar */
-    .music-bar {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 500px;
-      z-index: 50;
-      background: rgba(24, 17, 34, 0.92);
-      border: 1px solid var(--gold-dim);
-      border-radius: 50px;
-      padding: 9px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-    }
-
-    .song-title {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--gold-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding-right: 10px;
-    }
-
-    .play-toggle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-dim);
-      background: rgba(228, 193, 136, 0.18);
-      color: var(--gold-light);
-      font-size: 13px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Ana İçerik */
-    #main-content {
-      position: relative;
-      z-index: 5;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 84px 18px 68px;
-      display: none;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .hero-tag {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
+    .baslik-alan h2 {
+      font-size: 34px;
+      color: #f3d59b;
       margin-bottom: 6px;
     }
-    .couple-names {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 44px;
-      font-weight: 700;
-      color: var(--gold-light);
-      line-height: 1.12;
-      margin-bottom: 8px;
-      text-shadow: 0 4px 24px rgba(228, 193, 136, 0.25);
-    }
-    .hero-quote {
-      font-family: 'Cormorant Garamond', serif;
+
+    .baslik-alan p {
+      color: #cfc4dc;
       font-style: italic;
-      font-size: 19px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
+      font-size: 15px;
     }
 
-    .photo-box {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--gold-dim);
-      background: linear-gradient(155deg, #3a2048 0%, #1d1229 55%, #110b18 100%);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-      position: relative;
+    .kart {
+      background: rgba(27, 18, 38, 0.92);
+      border: 1px solid rgba(212, 175, 106, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
     }
-    .photo-box img {
+
+    .kart h3 {
+      color: #f3d59b;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .sayac {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .sayac-kutu {
+      background: #110b19;
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .sayac-sayi {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e2bc76;
+    }
+
+    .sayac-ad {
+      font-size: 11px;
+      color: #b7acc4;
+      margin-top: 2px;
+    }
+
+    .foto-alan {
       width: 100%;
-      max-height: 370px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #120b1a;
+      border: 1px solid rgba(212, 175, 106, 0.25);
+    }
+
+    .foto-alan img {
+      width: 100%;
+      max-height: 340px;
       object-fit: cover;
       display: block;
     }
-    .photo-art-card {
-      padding: 56px 22px;
+
+    .foto-yok {
+      padding: 40px 16px;
       text-align: center;
-      background: radial-gradient(circle at 50% 30%, rgba(228, 193, 136, 0.22), rgba(20, 12, 30, 0.95));
-    }
-    .photo-art-heart {
-      font-size: 44px;
-      color: #f08a9d;
-      text-shadow: 0 0 24px rgba(240, 138, 157, 0.65);
-      margin-bottom: 10px;
-    }
-    .photo-art-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-    }
-    .photo-art-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .photo-caption {
-      padding: 13px 16px;
-      background: rgba(11, 8, 17, 0.9);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: var(--gold-light);
-      text-align: left;
+      color: #e2bc76;
+      font-size: 15px;
     }
 
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-dim);
-      border-radius: 22px;
-      padding: 24px 18px;
-      margin-bottom: 24px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
-    }
-    .section-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 600;
-      color: var(--gold-light);
-      text-align: center;
-      margin-bottom: 4px;
-    }
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .time-box {
-      background: rgba(12, 9, 18, 0.88);
-      border: 1px solid rgba(228, 193, 136, 0.22);
-      border-radius: 14px;
-      padding: 12px 6px;
-      text-align: center;
-    }
-    .time-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 29px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-    .time-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .timeline {
-      padding-left: 18px;
-      border-left: 1px solid var(--gold-dim);
-      margin-left: 6px;
-    }
-    .tl-item {
-      margin-bottom: 18px;
-    }
-    .tl-item:last-child {
-      margin-bottom: 0;
-    }
-    .tl-date {
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 1.4px;
-      font-weight: 600;
-    }
-    .tl-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      color: var(--text-main);
-      margin: 2px 0;
-    }
-    .tl-text {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .letter-wrapper {
-      text-align: center;
-    }
-    .wax-seal-btn {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 224, 178, 0.45);
-      background: radial-gradient(circle at 30% 30%, #c63650, #721325);
-      color: #fbe6c2;
-      font-size: 29px;
+    .mektup-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      background: #b8324a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
-      margin: 8px auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px rgba(198, 54, 80, 0.4);
-    }
-    .letter-paper {
-      display: none;
-      margin-top: 16px;
-      padding: 22px 18px;
-      border-radius: 16px;
-      background: #f6ede0;
-      color: #2b2118;
-      text-align: left;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      line-height: 1.65;
-    }
-    .letter-sign {
-      margin-top: 14px;
-      text-align: right;
-      font-weight: 700;
-      font-style: italic;
-      color: #7c2434;
     }
 
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 16px;
-      opacity: 0.75;
+    #mektup-icerik {
+      display: none;
+      margin-top: 12px;
+      background: #f6ede0;
+      color: #261c14;
+      padding: 16px;
+      border-radius: 12px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .kalp {
+      position: fixed;
+      bottom: -20px;
+      color: #e2bc76;
+      pointer-events: none;
+      z-index: 1;
+      animation: yukari 7s linear infinite;
+    }
+
+    @keyframes yukari {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-105vh); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div id="fx-layer"></div>
-
-  <div id="login-screen">
-    <div class="login-card">
-      <div class="lock-badge">♥</div>
-      <div class="login-subtitle">Özel Anı Kasası</div>
-      <h1 class="login-title">Defne & Kerem</h1>
-      <p class="login-desc">Hikayemize giriş yapmak için özel tarihimizi gir.</p>
-
-      <input type="text" id="secret-date" class="date-input" placeholder="14.02.2024" maxlength="10" oninput="formatTarih(this)" />
-      <div class="error-msg" id="error-msg"></div>
-
-      <button type="button" class="unlock-btn" onclick="kilidiAc()">Kilidi Aç</button>
-      <div class="demo-fill" onclick="demoDoldur()">Demo Şifreyi Doldur (14.02.2024)</div>
+  <div id="giris-ekrani">
+    <div class="kutu">
+      <h1>Defne & Kerem</h1>
+      <p>Özel tarihimizi gir ve hikayemizi aç.</p>
+      <input type="text" id="sifre-girisi" class="tarih-input" placeholder="14.02.2024" maxlength="10" />
+      <div class="hata" id="hata-yazisi"></div>
+      <button type="button" id="ac-butonu" class="ac-btn">Kilidi Aç</button>
+      <button type="button" id="hazir-butonu" class="yardim-btn">Tarihi Otomatik Yaz (14.02.2024)</button>
     </div>
   </div>
 
-  <div class="music-bar" id="music-bar">
-    <div class="song-title" id="song-label">Küçücük Dünyamda Bir Bilsen Seni ♪</div>
-    <button type="button" class="play-toggle" id="music-toggle-btn" onclick="muzikDegistir()">❚❚</button>
+  <div id="ana-sayfa">
+    <div class="baslik-alan">
+      <h2>Defne & Kerem</h2>
+      <p>“Seninle geçen her saniye en güzel anım...”</p>
+    </div>
+
+    <div class="kart">
+      <h3>Müzik</h3>
+      <p style="text-align:center; font-size:13px; color:#d5cbe0; margin-bottom:10px;">Küçücük Dünyamda Bir Bilsen Seni ♪</p>
+      <audio id="muzik-calar" controls loop style="width:100%;">
+        <source src="muzik.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="kart">
+      <h3>Birlikte Geçen Zaman</h3>
+      <div class="sayac">
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-yil">0</div><div class="sayac-ad">Yıl</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-ay">0</div><div class="sayac-ad">Ay</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-gun">0</div><div class="sayac-ad">Gün</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-saat">00</div><div class="sayac-ad">Saat</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-dakika">00</div><div class="sayac-ad">Dakika</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-saniye">00</div><div class="sayac-ad">Saniye</div></div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h3>Bizim Anımız 1</h3>
+      <div class="foto-alan">
+        <img src="foto1.jpg" alt="Fotoğraf 1" onerror="this.style.display='none'; document.getElementById('yok1').style.display='block';" />
+        <div id="yok1" class="foto-yok" style="display:none;">foto1.jpg dosyası buraya gelir</div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h3>Bizim Anımız 2</h3>
+      <div class="foto-alan">
+        <img src="foto2.jpg" alt="Fotoğraf 2" onerror="this.style.display='none'; document.getElementById('yok2').style.display='block';" />
+        <div id="yok2" class="foto-yok" style="display:none;">foto2.jpg dosyası buraya gelir</div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h3>Sana Notum</h3>
+      <button type="button" id="mektup-butonu" class="mektup-btn">Mektubu Aç</button>
+      <div id="mektup-icerik">
+        Canım sevgilim, küçücük dünyamda bir bilsen seni nasıl sevdiğimi... İyi ki varsın, iyi ki benimlesin.
+      </div>
+    </div>
   </div>
 
-  <audio id="bg-audio" loop preload="auto">
-    <source src="muzik.mp3" type="audio/mpeg">
-  </audio>
-
-  <main id="main-content">
-    <section class="hero">
-      <div class="hero-tag">Sonsuzluğa Atılan İlk Adım</div>
-      <h2 class="couple-names">Defne & Kerem</h2>
-      <p class="hero-quote">“Seninle geçen her saniye, ömrümün en güzel şiiri...”</p>
-
-      <div class="photo-box">
-        <img id="photo-1" src="foto1.jpg" alt="Çift Fotoğrafı 1" onerror="this.style.display='none'; document.getElementById('art-1').style.display='block';" />
-        <div class="photo-art-card" id="art-1" style="display:none;">
-          <div class="photo-art-heart">♥</div>
-          <div class="photo-art-title">Defne & Kerem</div>
-          <div class="photo-art-sub">foto1.jpg yüklendiğinde bu alanda kendi fotoğrafınız görünür</div>
-        </div>
-        <div class="photo-caption">İlk bakışta başlayan o eşsiz hikaye...</div>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <h3 class="section-heading">Birlikte Geçen Zamanımız</h3>
-      <p class="section-sub">14 Şubat 2024'ten beri kalbim seninle atıyor</p>
-      <div class="timer-grid">
-        <div class="time-box">
-          <div class="time-num" id="t-years">0</div>
-          <div class="time-label">Yıl</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="t-months">0</div>
-          <div class="time-label">Ay</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="t-days">0</div>
-          <div class="time-label">Gün</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="t-hours">0</div>
-          <div class="time-label">Saat</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="t-mins">0</div>
-          <div class="time-label">Dakika</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="t-secs">0</div>
-          <div class="time-label">Saniye</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <h3 class="section-heading">Hikayemizin İzleri</h3>
-      <p class="section-sub">Unutulmaz anlarımızdan satır başları</p>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-date">14 ŞUBAT 2024</div>
-          <div class="tl-title">Gözlerinin İçinde Kaybolduğum Gün</div>
-          <div class="tl-text">O gün zaman durdu; kalabalığın ortasında sadece senin sesini duydum.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">22 MART 2024</div>
-          <div class="tl-title">İlk Kahvemiz ve Bitmeyen Sohbetimiz</div>
-          <div class="tl-text">Saatlerin nasıl geçtiğini anlamadığımız, gülüşünün aklıma kazındığı akşam.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">18 AĞUSTOS 2024</div>
-          <div class="tl-title">Birlikte İlk Gün Batımımız</div>
-          <div class="tl-text">Elini tuttuğum an dünyanın bütün yorgunluğu omuzlarımdan kalktı.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">SONSUZA DEK</div>
-          <div class="tl-title">Gelecekteki Tüm Yarınlarımız</div>
-          <div class="tl-text">İyi ki varsın, iyi ki benim küçük dünyamın en büyük mucizesisin.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero">
-      <div class="photo-box">
-        <img id="photo-2" src="foto2.jpg" alt="Çift Fotoğrafı 2" onerror="this.style.display='none'; document.getElementById('art-2').style.display='block';" />
-        <div class="photo-art-card" id="art-2" style="display:none;">
-          <div class="photo-art-heart">✦ ♥ ✦</div>
-          <div class="photo-art-title">Sonsuzluğa Doğru El Ele</div>
-          <div class="photo-art-sub">foto2.jpg yüklendiğinde bu alanda ikinci fotoğrafınız görünür</div>
-        </div>
-        <div class="photo-caption">Yan yana olduğumuz her yer bize yuva.</div>
-      </div>
-    </section>
-
-    <section class="section-card letter-wrapper">
-      <h3 class="section-heading">Sana Özel Bir Not</h3>
-      <p class="section-sub">Mektubu okumak için mühre dokun</p>
-      <button type="button" class="wax-seal-btn" onclick="mektupAc()">♥</button>
-      <div class="letter-paper" id="letter-paper">
-        <p>Canım sevgilim, hayatıma girdiğin günden beri her sabah daha anlamlı, her gece daha huzurlu. Küçücük dünyamda bir bilsen seni nasıl sevdiğimi, kelimeler yetmez anlatmaya. Yanımda olduğun her an için binlerce kez şükrediyorum. İyi ki benimsin, iyi ki bizim hikayemiz...</p>
-        <div class="letter-sign">Seni her şeyden çok seven, Kerem</div>
-      </div>
-    </section>
-
-    <footer>Sonsuza dek seninle • Özel Dijital Anı</footer>
-  </main>
-
   <script>
-    var DOGRU_SIFRE = "14022024";
-    var BASLANGIC_TARIHI = "2024-02-14T00:00:00";
-    var isPlaying = false;
-    var audioCtx = null;
-    var melodiTimer = null;
+    var dogruTarih = "14022024";
+    var baslangic = new Date("2024-02-14T00:00:00").getTime();
 
-    function efektleriOlustur() {
-      var layer = document.getElementById("fx-layer");
-      var semboller = ["♥", "✦", "♡", "✧"];
-      for (var i = 0; i < 18; i++) {
-        var span = document.createElement("span");
-        span.className = "fx-particle";
-        span.textContent = semboller[i % semboller.length];
-        span.style.left = (Math.random() * 94) + "%";
-        span.style.fontSize = (12 + Math.random() * 14) + "px";
-        span.style.animationDuration = (8 + Math.random() * 9) + "s";
-        span.style.animationDelay = (Math.random() * 6) + "s";
-        layer.appendChild(span);
+    document.getElementById("hazir-butonu").onclick = function () {
+      document.getElementById("sifre-girisi").value = "14.02.2024";
+      document.getElementById("hata-yazisi").innerText = "";
+    };
+
+    document.getElementById("ac-butonu").onclick = function () {
+      var girilen = document.getElementById("sifre-girisi").value.replace(/[^0-9]/g, "");
+      if (girilen === dogruTarih) {
+        document.getElementById("giris-ekrani").style.display = "none";
+        document.getElementById("ana-sayfa").style.display = "block";
+        kalpBaslat();
+        var m = document.getElementById("muzik-calar");
+        if (m && m.play) { m.play().catch(function () {}); }
+      } else {
+        document.getElementById("hata-yazisi").innerText = "Tarih uyuşmadı (Örn: 14.02.2024)";
+      }
+    };
+
+    document.getElementById("mektup-butonu").onclick = function () {
+      var kutu = document.getElementById("mektup-icerik");
+      kutu.style.display = kutu.style.display === "block" ? "none" : "block";
+    };
+
+    function kalpBaslat() {
+      for (var i = 0; i < 14; i++) {
+        var k = document.createElement("div");
+        k.className = "kalp";
+        k.innerText = i % 2 === 0 ? "♥" : "✦";
+        k.style.left = (i * 7 + 3) + "%";
+        k.style.fontSize = (14 + (i % 4) * 4) + "px";
+        k.style.animationDelay = (i * 0.5) + "s";
+        document.body.appendChild(k);
       }
     }
 
-    function dahiliMelodiBaslat() {
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+    setInterval(function () {
+      var fark = Math.max(0, new Date().getTime() - baslangic);
+      var sn = Math.floor(fark / 1000);
+      var dk = Math.floor(sn / 60);
+      var sa = Math.floor(dk / 60);
+      var gn = Math.floor(sa / 24);
 
-        var notalar = [329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 329.63];
-        var adim = 0;
-        if (melodiTimer) clearInterval(melodiTimer);
-
-        melodiTimer = setInterval(function() {
-          if (!isPlaying || !audioCtx) return;
-          var simdi = audioCtx.currentTime;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = "
+      document.getElementById("y-yil").innerText = Math.floor(gn / 365);
+      document.getElementById("y-ay").innerText = Math.floor((gn % 365) / 30);
+      document.getElementById("y-gun").innerText = (gn % 365) % 30;
+      document.getElementById("y-saat").innerText = String(sa % 24).padStart(2, "0");
+      document.getElementById("y-dakika").innerText = String(dk % 60).padStart(2, "0");
+      document.getElementById("y-saniye").innerText = String(sn % 60).padStart(2, "0");
+    }, 1000);
+  </script>
+</body>
+</html>
